@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ظل الذنب - الجزء الأول</title>
+<style>
+  @import url('https://googleapis.com');
+
+  * { box-sizing: border-box; }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #050507;
+    color: #eaeaea;
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #game-screen {
+    width: 100%;
+    max-width: 430px;
+    height: 100vh;
+    background: #0d0d12;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: all 0.8s ease;
+  }
+
+  /* تأثير الجو الدافئ للماضي */
+  .warm-vibe {
+    background: linear-gradient(180deg, #2c1e12 0%, #0d0d12 100%) !important;
+  }
+
+  /* تأثير الرعب والهلوسة */
+  .panic-vibe {
+    animation: shake 0.35s infinite;
+    background: radial-gradient(circle, #380808 0%, #070709 100%) !important;
+  }
+
+  @keyframes shake {
+    0% { transform: translate(1px, 1px); }
+    25% { transform: translate(-2px, 0px); }
+    50% { transform: translate(2px, -1px); }
+    75% { transform: translate(-1px, 2px); }
+    100% { transform: translate(1px, -1px); }
+  }
+
+  /* شاشة الانتقال الزمني (بعد 3 سنوات) */
+  #time-skip-overlay {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    z-index: 50;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+
+  /* منطقة عرض المشهد / الصورة */
+  #visual-area {
+    height: 52%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  #scene-tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(0,0,0,0.6);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: #aaa;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  #visual-description {
+    font-size: 1.1rem;
+    color: #b0b0b8;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* تصميم الورقة / الرسالة */
+  .paper-note {
+    background: #e6dec8;
+    color: #1a1815;
+    font-family: 'Amiri', serif;
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+    font-size: 1.25rem;
+    line-height: 1.8;
+    transform: rotate(-1deg);
+    border-right: 4px solid #8b0000;
+    max-width: 90%;
+  }
+
+  /* صندوق الحوار */
+  #dialogue-container {
+    height: 48%;
+    padding: 22px;
+    background: linear-gradient(180deg, rgba(13,13,18,0.9) 0%, #07070a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  #speaker {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #e0b050;
+    margin-bottom: 8px;
+  }
+
+  #text-box {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #f0f0f0;
+    min-height: 120px;
+  }
+
+  #btn-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    background: #1a1a24;
+    color: #fff;
+    border: 1px solid #2e2e3d;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:active {
+    transform: scale(0.98);
+    background: #2b2b3b;
+    border-color: #e0b050;
+  }
+
+  .danger-btn {
+    background: #331010;
+    border-color: #7a1c1c;
+  }
+</style>
+</head>
+<body>
+
+<div id="game-screen">
+  <!-- شاشة الانتقال الزمني -->
+  <div id="time-skip-overlay">بعد ٣ سنوات...</div>
+
+  <!-- منطقة الصورة والوصف -->
+  <div id="visual-area">
+    <div id="scene-tag">المشهد 1</div>
+    <div id="visual-description"></div>
+  </div>
+
+  <!-- صندوق الحوار والتحكم -->
+  <div id="dialogue-container">
+    <div>
+      <div id="speaker"></div>
+      <div id="text-box"></div>
+    </div>
+    <div id="btn-area">
+      <button id="next-btn" onclick="handleNext()">التالي ◀</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const story = [
+    {
+      tag: "ليلة العمر",
+      vibe: "warm",
+      visual: "إضاءة ذهبية دافئة.. أصوات الفرح والزفة تتلاشى في الخلفية، وملامح السعادة تملأ المكان.",
+      speaker: "الراوي",
+      text: "أخيراً تحقق حلم الطفولة.. تزوج محمد من بنت عمه تهاني، الإنسانة الوحيدة اللي حسّت فيه وعوّضته عن قسوة الدنيا."
+    },
+    {
+      tag: "في السيارة - زاوية علوية",
+      vibe: "warm",
+      visual: "لقطة من الأعلى (عين الطير): يد محمد تمسك بيد تهاني بقوة داخل السيارة، وخاتم الزواج يلمع.",
+      speaker: "محمد",
+      text: "مبروك يا عروسة.. أخيراً صرتي حلالي، أوعدك ما أخلي شيء يكدر خاطرك طول العمر."
+    },
+    {
+      tag: "غرفة النوم - الفجر",
+      vibe: "normal",
+      timeSkip: true,
+      visual: "غرفة شبه مظلمة.. صوت المكيف القديم يملأ المكان ببرودة غريبة.",
+      speaker: "محمد",
+      text: "فتحت عيوني ببطء.. الصمت بالبيت مو طبيعي، والقهوة اللي متعود أشم ريحتها كل فجر مالها أثر."
+    },
+    {
+      tag: "السرير الفارغ",
+      vibe: "normal",
+      visual: "يد محمد تمتد للجانب الآخر من السرير.. الفراش بارد وفارغ تماماً.",
+      speaker: "محمد (بقلق)",
+      text: "تهاني؟.. تهاني وينك؟ غريبة، بالعاده تصحى قبلي وتجلس بالصالة!"
+    },
+    {
+      tag: "الرسالة الأولى",
+      vibe: "panic",
+      isNote: true,
+      visual: "«هذا الوقت اللي لازم تظهر فيه الحقيقة.. وياخذ كل واحد نصيبه اللي يستحقه»",
+      speaker: "محمد",
+      text: "فزّيت من مكاني ولقيت هالورقة جنب السرير! وش هالكلام؟ ومين اللي دخل غرفتنا؟"
+    },
+    {
+      tag: "اتصال بلا رد",
+      vibe: "normal",
+      visual: "شاشة الجوال تضيء في الظلام: [ جاري الاتصال بـ: تهاني ❤️ ] .. لا يوجد رد.",
+      speaker: "محمد",
+      text: "دقيت عليها مرة ومرتين وعشر.. الجوال يرن ولا أحد يرد! قلبي بدأ يدق بسرعة مو طبيعية."
+    },
+    {
+      tag: "بذور الشك",
+      vibe: "panic",
+      visual: "ذكريات سريعة مشوشة: تهاني جالسة على الجوال بتوتر.. صوت همس باسم (خالد).",
+      speaker: "محمد (يحدّق بالرسالة)",
+      text: "لحظة.. أتذكر آخر أيامها كانت متوترة وتخبي جوالها، ولمحت اسم (خالد) برسائلها! معقولة خالد صاحبي؟ كان يحب بنت اسمها تهاني وتزوجت غيره.. معقولة كان يقصد زوجتي?!"
+    },
+    {
+      tag: "السيارة - الرسالة الثانية",
+      vibe: "panic",
+      isNote: true,
+      visual: "«تهاني معي.. تبيها؟ نفّذ اللي أقولك بالحرف. وزعت أرقام الموقع بين أغراضها في البيت.. حل الألغاز وبتلقى مكاني، أنا أنتظرك»",
+      speaker: "نهاية الجزء الأول",
+      text: "طلعت أركض للسيارة بروح لأهلها ولقيت هالرسالة على الدركسون! (اكتبوا بالتعليقات: وش تتوقعون أول لغز؟ وكيف بتكون المواجهة مع خالد؟)",
+      isEnd: true
+    }
+  ];
+
+  let currentIndex = 0;
+  let typingTimer;
+  let isTyping = false;
+
+  function typeText(text) {
+    const textBox = document.getElementById("text-box");
+    textBox.innerHTML = "";
+    let i = 0;
+    isTyping = true;
+    clearInterval(typingTimer);
+
+    typingTimer = setInterval(() => {
+      if (i < text.length) {
+        textBox.innerHTML += text.charAt(i);
+        i++;
+      } else {
+        clearInterval(typingTimer);
+        isTyping = false;
+      }
+    }, 30);
+  }
+
+  function renderScene(index) {
+    const scene = story[index];
+    const screen = document.getElementById("game-screen");
+    const visualDesc = document.getElementById("visual-description");
+    const btnArea = document.getElementById("btn-area");
+
+    // تغيير الأجواء
+    screen.className = "";
+    if (scene.vibe === "warm") screen.classList.add("warm-vibe");
+    if (scene.vibe === "panic") screen.classList.add("panic-vibe");
+
+    document.getElementById("scene-tag").innerText = scene.tag;
+    document.getElementById("speaker").innerText = scene.speaker;
+
+    // عرض الورقة أو الوصف البصري
+    if (scene.isNote) {
+      visualDesc.innerHTML = `<div class="paper-note">${scene.visual}</div>`;
+    } else {
+      visualDesc.innerHTML = scene.visual;
+    }
+
+    typeText(scene.text);
+
+    // تحديث الأزرار
+    btnArea.innerHTML = "";
+    if (scene.isEnd) {
+      const restartBtn = document.createElement("button");
+      restartBtn.innerText = "إعادة الجزء الأول ↻";
+      restartBtn.className = "danger-btn";
+      restartBtn.onclick = () => { currentIndex = 0; renderScene(0); };
+      btnArea.appendChild(restartBtn);
+    } else {
+      const nextBtn = document.createElement("button");
+      nextBtn.innerText = "التالي ◀";
+      nextBtn.onclick = handleNext;
+      btnArea.appendChild(nextBtn);
+    }
+  }
+
+  function handleNext() {
+    const scene = story[currentIndex];
+    // إذا كان النص لا يزال يُكتب، أكمله فوراً عند الضغط
+    if (isTyping) {
+      clearInterval(typingTimer);
+      document.getElementById("text-box").innerHTML = scene.text;
+      isTyping = false;
+      return;
+    }
+
+    if (currentIndex + 1 < story.length) {
+      currentIndex++;
+      const nextScene = story[currentIndex];
+
+      // تشغيل شاشة الانتقال الزمني (بعد 3 سنوات)
+      if (nextScene.timeSkip) {
+        const overlay = document.getElementById("time-skip-overlay");
+        overlay.style.display = "flex";
+        setTimeout(() => { overlay.style.opacity = "1"; }, 50);
+        setTimeout(() => {
+          overlay.style.opacity = "0";
+          setTimeout(() => {
+            overlay.style.display = "none";
+            renderScene(currentIndex);
+          }, 800);
+        }, 2000);
+      } else {
+        renderScene(currentIndex);
+      }
+    }
+  }
+
+  // تشغيل البداية
+  renderScene(0);
+</script>
+
+</body>
+</html>
