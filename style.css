@@ -1,0 +1,23 @@
+@import url('https://googleapis.com');
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #050507; color: #eaeaea; font-family: 'Cairo', sans-serif; display: flex; justify-content: center; height: 100dvh; overflow: hidden; }
+#game-screen { width: 100%; max-width: 430px; height: 100dvh; background: #0d0d12; position: relative; display: flex; flex-direction: column; justify-content: space-between; transition: 0.8s; }
+.warm-vibe { background: linear-gradient(180deg, #2c1e12 0%, #0d0d12 100%) !important; }
+.flashback-vibe { background: radial-gradient(circle, #241e18 0%, #09090c 100%) !important; }
+.panic-vibe { animation: shake 0.35s infinite; background: radial-gradient(circle, #380808 0%, #070709 100%) !important; }
+@keyframes shake { 0%, 100% { transform: translate(1px, 1px); } 50% { transform: translate(-2px, -1px); } }
+#time-skip-overlay { position: absolute; inset: 0; background: #000; z-index: 50; display: none; justify-content: center; align-items: center; font-size: 1.8rem; font-weight: 800; opacity: 0; transition: opacity 1s; }
+#visual-area { height: 48%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; text-align: center; position: relative; border-bottom: 1px solid rgba(255,255,255,0.08); }
+#scene-tag { position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.6); padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; color: #aaa; }
+#visual-description { font-size: 1.05rem; color: #b0b0b8; line-height: 1.6; font-style: italic; width: 100%; display: flex; justify-content: center; }
+.paper-note { background: #e6dec8; color: #1a1815; font-family: 'Amiri', serif; padding: 20px; border-radius: 4px; font-size: 1.3rem; line-height: 1.8; border-right: 4px solid #8b0000; max-width: 90%; }
+.whatsapp-card { background: #0b141a; border: 1px solid #1f2c34; border-radius: 12px; padding: 12px; width: 92%; text-align: right; font-style: normal; }
+.wa-header { font-size: 0.85rem; color: #00a884; font-weight: bold; border-bottom: 1px solid #1f2c34; padding-bottom: 6px; margin-bottom: 8px; }
+.wa-msg { background: #005c4b; color: #e9edef; padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
+#dialogue-container { height: 52%; padding: 18px 20px 28px 20px; background: #07070a; display: flex; flex-direction: column; justify-content: space-between; }
+#speaker { font-weight: 800; font-size: 1.1rem; color: #e0b050; margin-bottom: 6px; }
+.thought-speaker { color: #8da2b5 !important; font-style: italic; }
+#text-box { font-size: 1.02rem; line-height: 1.75; }
+.thought-text { color: #b8c7d4 !important; font-style: italic; }
+button { width: 100%; padding: 14px; background: #1a1a24; color: #fff; border: 1px solid #3a3a4d; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 600; }
+.danger-btn { background: #331010; border-color: #7a1c1c; }
