@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ظل الذنب - الجزء الأول</title>
+<title>هواجيس - الجزء الأول</title>
 <style>
   @import url('https://googleapis.com');
 
@@ -18,14 +18,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    height: 100dvh; /* ضبط الارتفاع ليناسب شريط سفاري في الآيفون */
     overflow: hidden;
   }
 
   #game-screen {
     width: 100%;
     max-width: 430px;
-    height: 100vh;
+    height: 100dvh;
     background: #0d0d12;
     position: relative;
     display: flex;
@@ -35,12 +35,10 @@
     transition: all 0.8s ease;
   }
 
-  /* تأثير الجو الدافئ للماضي */
   .warm-vibe {
     background: linear-gradient(180deg, #2c1e12 0%, #0d0d12 100%) !important;
   }
 
-  /* تأثير الرعب والهلوسة */
   .panic-vibe {
     animation: shake 0.35s infinite;
     background: radial-gradient(circle, #380808 0%, #070709 100%) !important;
@@ -54,7 +52,6 @@
     100% { transform: translate(1px, -1px); }
   }
 
-  /* شاشة الانتقال الزمني (بعد 3 سنوات) */
   #time-skip-overlay {
     position: absolute;
     inset: 0;
@@ -66,19 +63,17 @@
     font-size: 1.8rem;
     font-weight: 800;
     color: #fff;
-    letter-spacing: 1px;
     opacity: 0;
     transition: opacity 1s ease;
   }
 
-  /* منطقة عرض المشهد / الصورة */
   #visual-area {
-    height: 52%;
+    height: 48%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 25px;
+    padding: 20px;
     text-align: center;
     position: relative;
     border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -97,31 +92,29 @@
   }
 
   #visual-description {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: #b0b0b8;
     line-height: 1.6;
     font-style: italic;
   }
 
-  /* تصميم الورقة / الرسالة */
   .paper-note {
     background: #e6dec8;
     color: #1a1815;
     font-family: 'Amiri', serif;
-    padding: 20px;
+    padding: 18px;
     border-radius: 4px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.8);
-    font-size: 1.25rem;
-    line-height: 1.8;
+    font-size: 1.2rem;
+    line-height: 1.7;
     transform: rotate(-1deg);
     border-right: 4px solid #8b0000;
-    max-width: 90%;
+    max-width: 92%;
   }
 
-  /* صندوق الحوار */
   #dialogue-container {
-    height: 48%;
-    padding: 22px;
+    height: 52%;
+    padding: 18px 20px 28px 20px;
     background: linear-gradient(180deg, rgba(13,13,18,0.9) 0%, #07070a 100%);
     display: flex;
     flex-direction: column;
@@ -130,22 +123,22 @@
 
   #speaker {
     font-weight: 800;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     color: #e0b050;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   #text-box {
-    font-size: 1.05rem;
-    line-height: 1.75;
+    font-size: 1rem;
+    line-height: 1.7;
     color: #f0f0f0;
-    min-height: 120px;
   }
 
   #btn-area {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    margin-top: 10px;
   }
 
   button {
@@ -153,17 +146,15 @@
     padding: 14px;
     background: #1a1a24;
     color: #fff;
-    border: 1px solid #2e2e3d;
+    border: 1px solid #3a3a4d;
     border-radius: 10px;
     font-family: 'Cairo', sans-serif;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.2s;
   }
 
   button:active {
-    transform: scale(0.98);
     background: #2b2b3b;
     border-color: #e0b050;
   }
@@ -177,16 +168,13 @@
 <body>
 
 <div id="game-screen">
-  <!-- شاشة الانتقال الزمني -->
   <div id="time-skip-overlay">بعد ٣ سنوات...</div>
 
-  <!-- منطقة الصورة والوصف -->
   <div id="visual-area">
-    <div id="scene-tag">المشهد 1</div>
+    <div id="scene-tag">ليلة العمر</div>
     <div id="visual-description"></div>
   </div>
 
-  <!-- صندوق الحوار والتحكم -->
   <div id="dialogue-container">
     <div>
       <div id="speaker"></div>
@@ -256,7 +244,7 @@
       vibe: "panic",
       isNote: true,
       visual: "«تهاني معي.. تبيها؟ نفّذ اللي أقولك بالحرف. وزعت أرقام الموقع بين أغراضها في البيت.. حل الألغاز وبتلقى مكاني، أنا أنتظرك»",
-      speaker: "نهاية الجزء الأول",
+      speaker: "نهاية الجزء الأول - هواجيس",
       text: "طلعت أركض للسيارة بروح لأهلها ولقيت هالرسالة على الدركسون! (اكتبوا بالتعليقات: وش تتوقعون أول لغز؟ وكيف بتكون المواجهة مع خالد؟)",
       isEnd: true
     }
@@ -290,7 +278,6 @@
     const visualDesc = document.getElementById("visual-description");
     const btnArea = document.getElementById("btn-area");
 
-    // تغيير الأجواء
     screen.className = "";
     if (scene.vibe === "warm") screen.classList.add("warm-vibe");
     if (scene.vibe === "panic") screen.classList.add("panic-vibe");
@@ -298,7 +285,6 @@
     document.getElementById("scene-tag").innerText = scene.tag;
     document.getElementById("speaker").innerText = scene.speaker;
 
-    // عرض الورقة أو الوصف البصري
     if (scene.isNote) {
       visualDesc.innerHTML = `<div class="paper-note">${scene.visual}</div>`;
     } else {
@@ -307,7 +293,6 @@
 
     typeText(scene.text);
 
-    // تحديث الأزرار
     btnArea.innerHTML = "";
     if (scene.isEnd) {
       const restartBtn = document.createElement("button");
@@ -325,7 +310,6 @@
 
   function handleNext() {
     const scene = story[currentIndex];
-    // إذا كان النص لا يزال يُكتب، أكمله فوراً عند الضغط
     if (isTyping) {
       clearInterval(typingTimer);
       document.getElementById("text-box").innerHTML = scene.text;
@@ -337,7 +321,6 @@
       currentIndex++;
       const nextScene = story[currentIndex];
 
-      // تشغيل شاشة الانتقال الزمني (بعد 3 سنوات)
       if (nextScene.timeSkip) {
         const overlay = document.getElementById("time-skip-overlay");
         overlay.style.display = "flex";
@@ -355,7 +338,6 @@
     }
   }
 
-  // تشغيل البداية
   renderScene(0);
 </script>
 
